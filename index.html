@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>출근 도장 · 나 홀로 집에 2026</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Myeongjo:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+:root{
+  --red:#d0142c; --red2:#8f0a1e; --green:#1d6b3e; --green2:#0f3d24; --lime:#4fc777;
+  --gold:#f4c24f; --night:#0a1524; --night2:#132842; --snow:#f6f8fb;
+  --ink:#1a1c22; --muted:#6a7280; --line:#e4e7ec; --orange:#ff6b1a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{
+  font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  color:var(--snow);
+  background:radial-gradient(1200px 760px at 50% -12%,#24476f 0%,var(--night2) 42%,var(--night) 100%) fixed;
+  -webkit-font-smoothing:antialiased; word-break:keep-all;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.hidden{display:none!important}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+main,header,section,footer,nav{position:relative;z-index:1}
+
+/* 케빈네 크리스마스 체크 */
+.plaid{
+  position:relative;z-index:2;height:14px;background-color:#b3122a;
+  background-image:
+    repeating-linear-gradient(90deg,rgba(9,58,32,.9) 0 7px,transparent 7px 20px,rgba(244,194,79,.75) 20px 22px,transparent 22px 36px),
+    repeating-linear-gradient(0deg,rgba(9,58,32,.55) 0 4px,transparent 4px 14px,rgba(0,0,0,.18) 14px 15px,transparent 15px 22px);
+  box-shadow:0 2px 0 rgba(0,0,0,.25);
+}
+
+/* 영화 타이틀 */
+.logo{
+  font-family:'Nanum Myeongjo',serif;font-weight:800;color:var(--red);letter-spacing:-.03em;line-height:1.02;
+  text-shadow:
+    3px 0 0 #fff,-3px 0 0 #fff,0 3px 0 #fff,0 -3px 0 #fff,
+    2px 2px 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff,
+    0 7px 0 var(--red2),0 10px 22px rgba(0,0,0,.5);
+}
+.logo .yr{color:var(--gold);text-shadow:
+    3px 0 0 var(--red2),-3px 0 0 var(--red2),0 3px 0 var(--red2),0 -3px 0 var(--red2),
+    2px 2px 0 var(--red2),-2px -2px 0 var(--red2),2px -2px 0 var(--red2),-2px 2px 0 var(--red2),0 8px 18px rgba(0,0,0,.45)}
+.sub{
+  font-family:'Nanum Myeongjo',serif;font-weight:800;font-style:italic;color:var(--lime);letter-spacing:-.02em;
+  text-shadow:2px 0 0 #fff,-2px 0 0 #fff,0 2px 0 #fff,0 -2px 0 #fff,0 5px 12px rgba(0,0,0,.45);
+  transform:skewX(-8deg);
+}
+.eyebrow{font-weight:700;letter-spacing:.08em;color:#dfe6f0;font-size:13px}
+.cd{color:var(--orange);font-weight:900;letter-spacing:0}
+
+/* 종이 카드 */
+.paper{
+  background:#fff;color:var(--ink);border-radius:20px;box-shadow:0 18px 40px rgba(0,0,0,.35);
+  overflow:hidden;position:relative;
+}
+.paper::before{content:"";position:absolute;top:0;left:0;right:0;height:8px;
+  background-image:repeating-linear-gradient(135deg,var(--red) 0 12px,#fff 12px 18px,var(--green) 18px 30px,#fff 30px 36px)}
+.muted{color:var(--muted)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;font-weight:800;
+  padding:12px 18px;transition:transform .08s ease,filter .15s ease,opacity .15s}
+.btn:active{transform:translateY(2px) scale(.99)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.red{background:linear-gradient(180deg,#e3203a,var(--red) 55%,#b30f26);color:#fff;box-shadow:0 5px 0 var(--red2),0 10px 18px rgba(208,20,44,.35)}
+.btn.red:active{box-shadow:0 2px 0 var(--red2)}
+.btn.green{background:linear-gradient(180deg,#25854d,var(--green));color:#fff;box-shadow:0 5px 0 var(--green2)}
+.btn.ghost{background:#f1f3f6;color:var(--ink)}
+.btn.line{border:1.5px solid var(--line);color:var(--ink);background:#fff}
+.btn.big{font-size:20px;padding:17px 22px;width:100%;font-family:'Black Han Sans',Pretendard,sans-serif;font-weight:400;letter-spacing:.02em}
+.btn.sm{padding:7px 11px;font-size:13px;border-radius:10px}
+
+input.field,select.field,textarea.field{width:100%;border:2px solid var(--line);border-radius:14px;padding:13px 14px;background:#fff;color:var(--ink);outline:none;font-size:17px}
+input.field:focus,select.field:focus,textarea.field:focus{border-color:var(--red)}
+
+/* 출근 도장 */
+.stamp{
+  width:168px;height:168px;border-radius:50%;border:7px solid var(--red);color:var(--red);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px var(--red);
+  font-family:'Black Han Sans',sans-serif;transform:rotate(-14deg);margin:6px auto 10px;
+  background:radial-gradient(circle,rgba(208,20,44,.06),transparent 70%);
+}
+.stamp .s1{font-size:40px;line-height:1}
+.stamp .s2{font-size:34px;line-height:1.05}
+.stamp .s3{font-size:14px;letter-spacing:.12em;margin-top:4px;font-family:Pretendard,sans-serif;font-weight:800}
+.stamp.thunk{animation:thunk .55s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes thunk{0%{transform:rotate(-30deg) scale(2.4);opacity:0}60%{opacity:1}100%{transform:rotate(-14deg) scale(1);opacity:1}}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:90;background:#111827;color:#fff;
+  padding:12px 18px;border-radius:12px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:90vw;text-align:center}
+.toast.bad{background:var(--red)}
+.toast.good{background:var(--green)}
+</style>
+
+<style>
+.ci{max-width:460px;margin:0 auto;padding:26px 18px 30px}
+.ci-head{text-align:center;margin:8px 0 24px}
+.ci-head .eyebrow{margin-bottom:14px}
+.ci-head .logo{font-size:52px}
+.ci-head .sub{font-size:22px;margin-top:12px;display:inline-block}
+.paper.card{padding:22px 20px 22px}
+.card h2{font-size:24px;font-weight:900;letter-spacing:-.02em}
+.card .lead{margin:6px 0 16px;font-size:15px}
+.card .field{font-size:20px;font-weight:700;text-align:center;letter-spacing:.04em}
+.card .btn.big{margin-top:12px}
+.err{margin-top:12px;background:#fff1f2;color:var(--red2);border-radius:12px;padding:12px 14px;font-weight:700;font-size:14.5px;line-height:1.5}
+.multi{margin-top:12px;display:grid;gap:8px}
+.multi p{font-weight:800;font-size:14px}
+.multi button{border:2px solid var(--line);border-radius:12px;padding:12px;font-weight:800;text-align:left;background:#fff;color:var(--ink)}
+.multi button.on{border-color:var(--red);background:#fff5f6}
+.rules{list-style:none;margin-top:18px;border-top:1px dashed var(--line);padding-top:14px;display:grid;gap:7px}
+.rules li{font-size:13.5px;color:#4b5563;padding-left:16px;position:relative;line-height:1.5}
+.rules li::before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:2px;background:var(--red);transform:rotate(45deg)}
+.done{text-align:center;padding:24px 20px 26px}
+.done h2{font-size:26px;line-height:1.3;margin-top:4px}
+.done .who{color:var(--red)}
+.done .order{display:inline-block;margin:12px 0 14px;background:var(--green);color:#fff;font-weight:900;border-radius:999px;padding:7px 14px;font-size:14px}
+.done p.msg{font-size:15.5px;line-height:1.6;color:#374151}
+.done p.msg b{color:var(--red)}
+.done .tiny{margin-top:14px;font-size:12.5px;color:var(--muted)}
+.ci-foot{text-align:center;color:#b7c3d4;font-size:12.5px;margin-top:20px}
+@media (max-width:360px){.ci-head .logo{font-size:44px}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="plaid"></div>
+<main class="ci">
+  <header class="ci-head">
+    <div class="eyebrow"><span class="cd">케어닥</span> 연말 타운홀 · 2026. 12. 23 (수)</div>
+    <h1 class="logo">나 홀로 집에<br><span class="yr">2026</span></h1>
+    <div class="sub">서 나와서 출근한 사람들</div>
+  </header>
+
+  <section id="vLoading" class="paper card" style="text-align:center"><p class="muted" style="padding:18px 0">출근부 펼치는 중...</p></section>
+
+  <section id="vForm" class="paper card hidden">
+    <h2>오늘, 출근하셨나요?</h2>
+    <p class="lead muted">이름을 입력하고 출근 도장을 꾹 찍어주세요.</p>
+    <input id="name" class="field" autocomplete="off" placeholder="이름 (실명)" maxlength="20">
+    <div id="multi" class="multi hidden"></div>
+    <button id="go" class="btn red big">출근 도장 쾅!</button>
+    <p id="err" class="err hidden"></p>
+    <ul class="rules">
+      <li>도장을 찍은 사람만 오늘 추첨·게임의 <b>선물 더미 후보</b>가 돼요.</li>
+      <li>선물은 한 사람당 딱 한 번! 본인 휴대폰으로 본인 이름만 찍어주세요.</li>
+    </ul>
+  </section>
+
+  <section id="vDone" class="paper card done hidden">
+    <div id="stamp" class="stamp"><span class="s1">출근</span><span class="s2">완료</span><span class="s3">12 · 23</span></div>
+    <h2><span class="who" id="dName"></span>님,<br>집에서 나와 출근 성공!</h2>
+    <div class="order" id="dOrder"></div>
+    <p class="msg">이제 <b>선물 더미 후보</b>예요.<br>2부 추첨과 게임에서 이름이 불리길!</p>
+    <p class="tiny" id="dTime"></p>
+  </section>
+</main>
+<footer class="ci-foot">이름이 없거나 문제가 있으면 안내데스크로 와주세요</footer>
+
+<script>
+(function () {
+  var c = document.getElementById('snow'); if (!c) return;
+  var x = c.getContext('2d'), W, H, dpr = Math.min(2, window.devicePixelRatio || 1), fl = [];
+  function rs() { W = c.width = innerWidth * dpr; H = c.height = innerHeight * dpr; c.style.width = innerWidth + 'px'; c.style.height = innerHeight + 'px'; }
+  rs(); addEventListener('resize', rs);
+  var N = Math.round(Math.min(140, innerWidth / 9));
+  for (var i = 0; i < N; i++) fl.push({ x: Math.random() * W, y: Math.random() * H, r: (Math.random() * 2.3 + .6) * dpr, s: (Math.random() * .7 + .3) * dpr, d: Math.random() * 6.28, a: Math.random() * .5 + .45 });
+  (function loop() {
+    x.clearRect(0, 0, W, H);
+    for (var i = 0; i < fl.length; i++) {
+      var f = fl[i]; f.y += f.s; f.d += .012; f.x += Math.sin(f.d) * .35 * dpr;
+      if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+      x.globalAlpha = f.a; x.fillStyle = '#fff'; x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.28); x.fill();
+    }
+    x.globalAlpha = 1; requestAnimationFrame(loop);
+  })();
+})();
+
+window.confetti = function (power) {
+  var cv = document.createElement('canvas'), dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:80';
+  cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px';
+  document.body.appendChild(cv);
+  var x = cv.getContext('2d'), cols = ['#d0142c', '#1d6b3e', '#f4c24f', '#ffffff', '#ff6b1a', '#4fc777'], P = [];
+  var n = Math.round(170 * (power || 1));
+  for (var i = 0; i < n; i++) {
+    var left = i % 2 === 0;
+    P.push({ x: (left ? .08 : .92) * cv.width, y: cv.height * .9, vx: (left ? 1 : -1) * (Math.random() * 9 + 4) * dpr, vy: -(Math.random() * 15 + 9) * dpr,
+      w: (Math.random() * 8 + 5) * dpr, h: (Math.random() * 5 + 3) * dpr, r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: cols[i % cols.length] });
+  }
+  var t0 = performance.now();
+  (function f(t) {
+    x.clearRect(0, 0, cv.width, cv.height);
+    P.forEach(function (p) { p.vy += .32 * dpr; p.vx *= .992; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); x.restore(); });
+    if (t - t0 < 4200) requestAnimationFrame(f); else cv.remove();
+  })(t0);
+};
+
+window.toast = function (msg, kind) {
+  var el = document.createElement('div'); el.className = 'toast ' + (kind || ''); el.textContent = msg;
+  document.body.appendChild(el); setTimeout(function () { el.remove(); }, 3200);
+};
+window.esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+</script>
+
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbyZszsmHN0BDiyWtrYjFEWHk5n_ueJN85T0F7GapliiIZI9rVB9XKnsShrtScM1z3o/exec';
+function api(body, ok, fail) {
+  var tries = 0;
+  (function go() {
+    tries++;
+    fetch(API, { method: 'POST', body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); })
+      .then(ok)
+      .catch(function () { if (tries < 2) setTimeout(go, 800); else fail(); });
+  })();
+}
+var DEV_KEY = 'th26_device';
+var dev = localStorage.getItem(DEV_KEY);
+if (!dev) { dev = 'D' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); localStorage.setItem(DEV_KEY, dev); }
+var pickId = '';
+var $ = function (id) { return document.getElementById(id); };
+function show(v) { ['vLoading', 'vForm', 'vDone'].forEach(function (k) { $(k).classList.toggle('hidden', k !== v); }); }
+function err(msg) { var e = $('err'); if (!msg) { e.classList.add('hidden'); return; } e.textContent = msg; e.classList.remove('hidden'); }
+function hhmm(t) { return String(t || '').slice(11, 16); }
+
+function done(name, order, time, fresh) {
+  $('dName').textContent = name;
+  $('dOrder').textContent = order ? '오늘 ' + order + '번째 출근자' : '출근 도장 확인됨';
+  $('dTime').textContent = time ? hhmm(time) + ' 출근 기록' : '';
+  show('vDone');
+  if (fresh) { var s = $('stamp'); s.classList.remove('thunk'); void s.offsetWidth; s.classList.add('thunk'); if (navigator.vibrate) navigator.vibrate(60); setTimeout(function () { confetti(.6); }, 350); }
+}
+
+var MSG = {
+  NOT_FOUND: function (r) { return '출근부에서 "' + r.name + '"님을 찾지 못했어요. 실명으로 다시 입력해 보시고, 그래도 안 되면 안내데스크로 와주세요.'; },
+  DEVICE_USED: function () { return '이 휴대폰으로는 이미 다른 분이 출근 도장을 찍었어요. 본인 휴대폰으로 찍어주세요. (휴대폰이 없다면 안내데스크로!)'; },
+  CLOSED: function () { return '지금은 출근 도장을 받지 않는 시간이에요. 안내데스크로 와주세요.'; },
+  EMPTY: function () { return '이름을 입력해 주세요.'; }
+};
+
+function submit() {
+  var name = $('name').value.trim();
+  if (!name) { err(MSG.EMPTY()); return; }
+  err(''); $('go').disabled = true; $('go').textContent = '도장 찍는 중...';
+  api({ fn: 'checkIn', name: name, pickId: pickId, dev: dev }, function (r) {
+    $('go').disabled = false; $('go').textContent = '출근 도장 쾅!';
+    if (r.ok && r.already) { done(r.name, 0, r.time, false); toast('이미 출근 도장을 찍으셨어요'); return; }
+    if (r.ok) { done(r.name, r.order, r.time, true); return; }
+    if (r.code === 'MULTI') {
+      var m = $('multi');
+      m.innerHTML = '<p>같은 이름이 있어요. 본인 소속을 골라주세요.</p>' + r.choices.map(function (c) {
+        return '<button type="button" data-id="' + esc(c.id) + '">' + esc(c.label) + '</button>';
+      }).join('');
+      m.classList.remove('hidden');
+      m.querySelectorAll('button').forEach(function (b) {
+        b.onclick = function () { pickId = b.getAttribute('data-id'); m.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); submit(); };
+      });
+      return;
+    }
+    err((MSG[r.code] || function () { return '도장을 찍지 못했어요. 다시 시도해 주세요.'; })(r));
+  }, function () {
+    $('go').disabled = false; $('go').textContent = '출근 도장 쾅!';
+    err('인터넷 연결이 불안정해요. 잠시 후 다시 눌러주세요.');
+  });
+}
+
+$('go').onclick = submit;
+$('name').addEventListener('keydown', function (e) { if (e.key === 'Enter') submit(); });
+$('name').addEventListener('input', function () { pickId = ''; $('multi').classList.add('hidden'); err(''); });
+
+api({ fn: 'myStatus', dev: dev }, function (r) {
+  if (r && r.ok) done(r.name, 0, r.time, false); else { show('vForm'); }
+}, function () { show('vForm'); });
+</script>
+</body>
+</html>
